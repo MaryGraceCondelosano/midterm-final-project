@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOCARE API Documentation</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #0078d4;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        section {
+            background-color: #fff;
+            margin: 20px auto;
+            max-width: 950px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #0078d4;
+        }
+
+        code,
+        pre {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            display: block;
+            white-space: pre-wrap;
+        }
+
+        .method {
+            font-weight: bold;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .GET {
+            background: #28a745;
+        }
+
+        .POST {
+            background: #007bff;
+        }
+
+        .PUT {
+            background: #ffc107;
+            color: #222;
+        }
+
+        .DELETE {
+            background: #dc3545;
+        }
+
+        .toggle-btn {
+            background: #0078d4;
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            float: right;
+        }
+
+        .toggle-btn:hover {
+            background: #005ea6;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>AUTOCARE API Documentation</h1>
+        <p>Centralized Vehicle Repair Shop Management & Appointment System for Bulan, Sorsogon</p>
+    </header>
+
+    <section>
+        <h2>📘 Base URL</h2>
+        <code>http://localhost/midterm-final-project-api/api/services.php</code>
+    </section>
+
+    <section>
+        <h2>1️⃣ GET /services <span class="method GET">GET</span></h2>
+        <p>Fetch all services.</p>
+        <button class="toggle-btn" onclick="toggleFormat('getAll')">Switch to XML</button>
+
+        <pre id="getAll-json">{
+  "status": "success",
+  "data": [
+    {
+      "id": 1,
+      "shop_id": 2,
+      "service_name": "Oil Change",
+      "description": "Replace engine oil and filter",
+      "price": 500,
+      "estimated_time": "30 minutes"
+    }
+  ]
+}</pre>
+
+        <pre id="getAll-xml" style="display:none;">&lt;response&gt;
+  &lt;status&gt;success&lt;/status&gt;
+  &lt;data&gt;
+    &lt;service&gt;
+      &lt;id&gt;1&lt;/id&gt;
+      &lt;shop_id&gt;2&lt;/shop_id&gt;
+      &lt;service_name&gt;Oil Change&lt;/service_name&gt;
+      &lt;description&gt;Replace engine oil and filter&lt;/description&gt;
+      &lt;price&gt;500&lt;/price&gt;
+      &lt;estimated_time&gt;30 minutes&lt;/estimated_time&gt;
+    &lt;/service&gt;
+  &lt;/data&gt;
+&lt;/response&gt;</pre>
+    </section>
+
+    <section>
+        <h2>2️⃣ POST /services <span class="method POST">POST</span></h2>
+        <p>Add a new service.</p>
+        <button class="toggle-btn" onclick="toggleFormat('postService')">Switch to XML</button>
+
+        <pre id="postService-json">{
+  "shop_id": 2,
+  "service_name": "Brake Inspection",
+  "description": "Check and adjust brakes",
+  "price": 400,
+  "estimated_time": "40 minutes"
+}</pre>
+
+        <pre id="postService-xml" style="display:none;">&lt;service&gt;
+  &lt;shop_id&gt;2&lt;/shop_id&gt;
+  &lt;service_name&gt;Brake Inspection&lt;/service_name&gt;
+  &lt;description&gt;Check and adjust brakes&lt;/description&gt;
+  &lt;price&gt;400&lt;/price&gt;
+  &lt;estimated_time&gt;40 minutes&lt;/estimated_time&gt;
+&lt;/service&gt;</pre>
+
+        <h3>Response Example</h3>
+        <pre>{
+  "status": "success",
+  "message": "Service added successfully."
+}</pre>
+    </section>
+
+    <section>
+        <h2>3️⃣ GET /services?id={id} <span class="method GET">GET</span></h2>
+        <p>Fetch details of a specific service.</p>
+        <code>GET /services.php?id=3</code>
+
+        <pre>{
+  "status": "success",
+  "data": {
+    "id": 3,
+    "shop_id": 1,
+    "service_name": "Engine Tune-up",
+    "description": "Adjust engine components for performance",
+    "price": 900,
+    "estimated_time": "1 hour"
+  }
+}</pre>
+    </section>
+
+    <section>
+        <h2>4️⃣ PUT /services?id={id} <span class="method PUT">PUT</span></h2>
+        <p>Update an existing service.</p>
+        <button class="toggle-btn" onclick="toggleFormat('putService')">Switch to XML</button>
+
+        <pre id="putService-json">{
+  "shop_id": 2,
+  "service_name": "Aircon Cleaning",
+  "description": "Clean and disinfect AC system",
+  "price": 800,
+  "estimated_time": "45 minutes"
+}</pre>
+
+        <pre id="putService-xml" style="display:none;">&lt;service&gt;
+  &lt;shop_id&gt;2&lt;/shop_id&gt;
+  &lt;service_name&gt;Aircon Cleaning&lt;/service_name&gt;
+  &lt;description&gt;Clean and disinfect AC system&lt;/description&gt;
+  &lt;price&gt;800&lt;/price&gt;
+  &lt;estimated_time&gt;45 minutes&lt;/estimated_time&gt;
+&lt;/service&gt;</pre>
+
+        <h3>Response Example</h3>
+        <pre>{
+  "status": "success",
+  "message": "Service updated successfully."
+}</pre>
+    </section>
+
+    <section>
+        <h2>5️⃣ DELETE /services?id={id} <span class="method DELETE">DELETE</span></h2>
+        <p>Delete a specific service by ID.</p>
+        <code>DELETE /services.php?id=5</code>
+        <h3>Response Example</h3>
+        <pre>{
+  "status": "success",
+  "message": "Service deleted successfully."
+}</pre>
+    </section>
+
+    <section>
+        <h2>📋 Notes</h2>
+        <ul>
+            <li>All endpoints return <code>application/json</code> by default.</li>
+            <li>Use Postman to test all API endpoints (GET, POST, PUT, DELETE).</li>
+            <li>This documentation supports both JSON and XML examples.</li>
+        </ul>
+    </section>
+
+    <footer style="text-align:center;padding:20px;color:#777;">
+        &copy; 2025 AUTOCARE API — Bulan, Sorsogon
+    </footer>
+
+    <script>
+        function toggleFormat(id) {
+            const json = document.getElementById(id + '-json');
+            const xml = document.getElementById(id + '-xml');
+            const btn = event.target;
+
+            if (json.style.display === 'none') {
+                json.style.display = 'block';
+                xml.style.display = 'none';
+                btn.textContent = 'Switch to XML';
+            } else {
+                json.style.display = 'none';
+                xml.style.display = 'block';
+                btn.textContent = 'Switch to JSON';
+            }
+        }
+    </script>
+</body>
+
+</html>
